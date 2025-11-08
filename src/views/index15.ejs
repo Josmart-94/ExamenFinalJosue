@@ -1,0 +1,32 @@
+<%- include('layout', { title: 'Listado de Vehículos', body: `
+<div class="card p-4 shadow-lg">
+  <h3 class="mb-4 text-center fw-bold">Inventario de Vehículos (15)</h3>
+  <table class="table table-hover table-dark align-middle">
+    <thead>
+      <tr>
+        <th>ID</th><th>Marca</th><th>Modelo</th><th>Precio</th><th>Cantidad</th><th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${vehiculos.length === 0 ? `
+        <tr><td colspan="6" class="text-center text-secondary">No hay vehículos registrados.</td></tr>
+      ` : vehiculos.map(v => `
+        <tr>
+          <td>${v.ID_VEHICULO_15}</td>
+          <td>${v.MARCA_15}</td>
+          <td>${v.MODELO_15}</td>
+          <td>Q ${Number(v.PRECIO_15).toFixed(2)}</td>
+          <td>${v.CANTIDAD_15}</td>
+          <td>
+            <a href="/vehiculos/${v.ID_VEHICULO_15}" class="btn btn-sm btn-outline-info">Ver</a>
+            <a href="/vehiculos/${v.ID_VEHICULO_15}/editar" class="btn btn-sm btn-outline-warning">Editar</a>
+            <form action="/vehiculos/${v.ID_VEHICULO_15}?_method=DELETE" method="POST" style="display:inline;">
+              <button class="btn btn-sm btn-outline-danger" type="submit">Eliminar</button>
+            </form>
+          </td>
+        </tr>
+      `).join('')}
+    </tbody>
+  </table>
+</div>
+` }) %>

@@ -1,0 +1,19 @@
+<%- include('layout', { title: 'Detalle de Vehículo', body: `
+<div class="card p-4 shadow-lg">
+  <h3 class="mb-3 text-center">Detalle del Vehículo</h3>
+  <ul class="list-group list-group-flush">
+    <li class="list-group-item bg-transparent text-light"><strong>ID:</strong> ${vehiculo.ID_VEHICULO_15}</li>
+    <li class="list-group-item bg-transparent text-light"><strong>Marca:</strong> ${vehiculo.MARCA_15}</li>
+    <li class="list-group-item bg-transparent text-light"><strong>Modelo:</strong> ${vehiculo.MODELO_15}</li>
+    <li class="list-group-item bg-transparent text-light"><strong>Precio:</strong> Q ${Number(vehiculo.PRECIO_15).toFixed(2)}</li>
+    <li class="list-group-item bg-transparent text-light"><strong>Cantidad:</strong> ${vehiculo.CANTIDAD_15}</li>
+  </ul>
+  <div class="d-flex justify-content-center gap-3 mt-4">
+    <a href="/vehiculos/${vehiculo.ID_VEHICULO_15}/editar" class="btn btn-outline-warning">Editar</a>
+    <form action="/vehiculos/${vehiculo.ID_VEHICULO_15}?_method=DELETE" method="POST">
+      <button class="btn btn-outline-danger" type="submit">Eliminar</button>
+    </form>
+    <a href="/vehiculos" class="btn btn-outline-light">Volver</a>
+  </div>
+</div>
+` }) %>
